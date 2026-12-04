@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The System, Explained — Prime2Performance</title>
+<meta name="description" content="Why the P2 24-Hour System beats any single formula. Every overlap on purpose. Every dose printed.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Saira+Stencil+One&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>
+/* ============ TOKENS (site v2) ============ */
+:root{
+  --navy-0:#0D2057; --navy-1:#16307A; --navy-2:#1A3786; --navy-3:#1E3E92;
+  --line-1:#2A4694; --line-2:#3252A4; --line-3:#4366BC;
+  --gold:#F2C230; --gold-h:#FFD95A;
+  --ink:#EDE9E1; --ink-2:#D2CDC2;
+  --paper:#E9E6DD; --paper-card:#F4F2EC;
+  --zerosix:#8FA6EC; --coreplus:#E0685A; --coreminus:#6FBF73; --fuel:#E8A458; --repair:#B79BEA;
+  --anton:'Anton',sans-serif; --stencil:'Saira Stencil One',sans-serif;
+  --body:'Public Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+  --pad:clamp(20px,5vw,72px); --max:1280px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);font-size:19px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:var(--navy-0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%23F2C230' stroke-width='1' opacity='.12'%3E%3Cpath d='M60 480c-40-60-50-150 10-200s170-30 210 30 20 160-50 190-130 40-170-20z'/%3E%3Cpath d='M80 462c-30-50-38-124 12-166s142-26 174 24 16 134-42 158-112 34-144-16z'/%3E%3Cpath d='M102 444c-22-38-28-98 12-132s112-20 136 18 12 108-34 126-90 28-114-12z'/%3E%3Cpath d='M430 100c50-30 110-20 120 30s-30 110-90 110-90-40-80-80 20-45 50-60z'/%3E%3Cpath d='M444 122c38-22 82-14 90 24s-24 82-68 82-68-30-60-60 16-34 38-46z'/%3E%3Cpath d='M-40 120c60-40 160-30 190 30s-10 140-90 150S-60 250-60 190s-20-40 20-70z'/%3E%3Cpath d='M300 520c30-50 100-60 140-20s30 120-30 140-130-10-140-60 10-30 30-60z'/%3E%3C/g%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+section{position:relative;overflow-x:clip}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);position:relative;z-index:1}
+.veil::before{content:"";position:absolute;inset:0;background:rgba(13,32,87,.38);pointer-events:none}
+.veil>*{position:relative}
+.eyebrow{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,.anton{font-family:var(--anton);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.04}
+h2{font-size:clamp(36px,5vw,64px);margin:14px 0 20px}
+.sub{color:var(--ink-2);max-width:56ch}
+.section-pad{padding:clamp(72px,9vw,120px) 0}
+.rule-top::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line-3) 18%,var(--line-3) 82%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(170deg,var(--gold-h),var(--gold) 55%);color:var(--navy-0);border-color:var(--gold);box-shadow:0 10px 28px -12px rgba(242,194,48,.55)}
+.btn-gold:hover{background:var(--gold-h);border-color:var(--gold-h);transform:translateY(-1px)}
+.btn-ghost{background:rgba(22,48,122,.4);color:var(--ink);border-color:var(--line-3)}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-1px)}
+.p2chip{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:.72em;margin-right:.3em;vertical-align:-.02em}
+.p2chip svg{width:100%;height:100%;fill:currentColor}
+
+/* ============ REVIEW RIBBON (remove on ship) ============ */
+.ribbon{position:relative;z-index:2;background:var(--navy-1);border-bottom:1px solid var(--line-2);padding:10px var(--pad);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ribbon img{height:30px;width:auto}
+.ribbon .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.ribbon .tag b{color:var(--gold);font-weight:500}
+
+/* ============ DAY STRIP ============ */
+.day{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:46px 0 8px;counter-reset:mo}
+.mo{background:rgba(22,48,122,.45);border:1px solid var(--line-2);border-radius:16px;padding:18px 16px 16px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.mo:hover{transform:translateY(-3px);border-color:var(--pc)}
+.mo::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--pc)}
+.mo-time{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--pc)}
+.mo-name{font-family:var(--anton);text-transform:uppercase;font-size:22px;margin:6px 0 2px;line-height:1.1}
+.mo-when{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.mo-art{height:118px;display:flex;align-items:flex-end;justify-content:center;margin-top:14px}
+.mo-art img{max-height:118px;width:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.mo-sachet{width:72px;height:104px;border-radius:10px 10px 12px 12px;background:linear-gradient(165deg,var(--pc),var(--navy-0) 160%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--navy-0);box-shadow:0 12px 18px rgba(0,0,0,.35)}
+.mo-sachet svg{width:34px;height:18px;fill:var(--navy-0);opacity:.85}
+.mo-sachet span{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-align:center;line-height:1.3;opacity:.8;text-transform:uppercase}
+.mo-or{position:absolute;top:50%;right:-13px;transform:translateY(-50%);z-index:2;background:var(--gold);color:var(--navy-0);font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;border-radius:999px;padding:3px 7px}
+.day-note{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--ink-2);margin:10px 0 0}
+.day-note b{color:var(--gold);font-weight:500}
+
+/* ============ OVERLAP LEDGER ============ */
+.ledger{margin-top:64px;border-top:1px solid var(--line-2)}
+.lrow{display:grid;grid-template-columns:minmax(150px,230px) 1fr minmax(96px,130px);gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line-1)}
+.l-ing{font-weight:700;font-size:17.5px;line-height:1.3}
+.l-ing small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.l-bar{height:40px;display:flex;gap:4px}
+.l-seg{--w:0%;width:var(--w);min-width:0;border-radius:8px;background:var(--sc);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width 1s cubic-bezier(.22,.9,.26,1)}
+.l-seg i{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--navy-0);white-space:nowrap;opacity:0;transition:opacity .4s ease .5s}
+.on .l-seg{width:var(--tw)}
+.on .l-seg i{opacity:1}
+.l-tot{text-align:right}
+.l-tot b{font-family:var(--anton);font-weight:400;font-size:clamp(24px,2.6vw,34px);color:var(--gold);letter-spacing:.01em}
+.l-tot span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.l-key{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 0}
+.l-key span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px}
+.l-key i{width:11px;height:11px;border-radius:3px;background:var(--sc)}
+
+/* ============ NO DOUBLE-UPS ============ */
+.guard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:64px}
+.g{background:rgba(22,48,122,.45);border:1px solid var(--line-2);border-radius:16px;padding:20px 18px}
+.g b{font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:19px;display:block;margin-bottom:6px;color:var(--gold)}
+.g p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.g p strong{color:var(--ink);font-weight:600}
+
+/* ============ CLOSER + DISCLAIMER ============ */
+.closer{display:flex;gap:14px;flex-wrap:wrap;margin-top:52px}
+.fda{margin-top:56px;border:1px solid var(--line-2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--ink-2);line-height:1.6;max-width:760px}
+.fda b{color:var(--ink);font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.l-seg{transition:none}.l-seg i{transition:none}}
+
+@media(max-width:980px){
+  .day{grid-template-columns:repeat(2,1fr)}
+  .day .mo:last-child{grid-column:1/-1}
+  .guard{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .lrow{grid-template-columns:1fr;gap:10px;padding:20px 0}
+  .l-tot{text-align:left}
+  .l-bar{height:34px}
+  .mo-or{right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true"><symbol id="p2m" viewBox="21.9 21.1 165.7 83.9"><path d="M44.25,76.83h36.12c12.85,0,17.83-.78,22.16-3.44,6.09-3.77,8.64-11.08,8.64-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77H21.87c0,10.37,8.41,18.78,18.78,18.78h40.31c4.92,0,9.12,3.83,9.29,8.75.19,5.17-3.95,9.42-9.07,9.42h-40.53c-10.37,0-18.78,8.4-18.78,18.78v28.08h22.38v-28.08Z"/><path d="M168.48,86.13h-47.91v-9.3h36.11c12.86,0,17.84-.78,22.16-3.44,6.1-3.77,8.65-11.08,8.65-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77h-48.66c3.35,2.28,5.78,5.31,7.4,9.19,1.11,2.66,1.85,5.8,2.28,9.59h41.78c5.02,0,9.09,4.06,9.09,9.08,0,5.02-4.07,9.09-9.09,9.09h-41.88c-.38,3.15-.97,5.86-1.8,8.24-1.75,5.08-4.59,8.78-8.69,11.32-2.13,1.31-4.35,2.22-6.93,2.84v24.46s19,0,19,0h70.07C187.26,94.54,178.86,86.13,168.48,86.13"/></symbol></svg>
+
+<!-- Review ribbon: for preview only, removed when the section ships -->
+<div class="ribbon">
+  <img src="assets/img/logo-white.png" alt="Prime2Performance">
+  <span class="tag"><b>Preview</b> · Proposed homepage section · Build Order 003 · Item 1</span>
+</div>
+
+<main>
+<section class="section-pad rule-top veil" id="why-system">
+  <div class="wrap">
+
+    <span class="eyebrow rv">The System, Explained</span>
+    <h2 class="rv">One Bag Works.<br>The System Compounds.</h2>
+    <p class="sub rv">Each formula earns its place on its own. Run together, some ingredients repeat. That is not an accident. It is the design. Doses are split across the day so they absorb well and land when your body uses them. Here is the math, printed like everything else.</p>
+
+    <!-- The day at a glance -->
+    <div class="day">
+      <div class="mo rv" style="--pc:var(--zerosix)">
+        <span class="mo-time">0600 · WAKE</span>
+        <div class="mo-name"><span class="p2chip" role="img" aria-label="P2"><svg aria-hidden="true" focusable="false"><use href="#p2m"/></svg></span>Zero-Six</div>
+        <p class="mo-when">The daily base. Creatine, citrulline and the full multivitamin start here.</p>
+        <div class="mo-art"><div class="mo-sachet"><svg aria-hidden="true"><use href="#p2m"/></svg><span>Zero-Six<br>bag art in production</span></div></div>
+      </div>
+      <div class="mo rv" style="--pc:var(--coreplus)">
+        <span class="mo-time">PRE-TRAINING</span>
+        <div class="mo-name"><span class="p2chip" role="img" aria-label="P2"><svg aria-hidden="true" focusable="false"><use href="#p2m"/></svg></span>Core+</div>
+        <p class="mo-when">The stimulant option. 200 mg caffeine, stated plainly.</p>
+        <div class="mo-art"><img src="assets/img/bag-core-plus.webp" alt="P2 Core+ bag"></div>
+        <span class="mo-or">OR</span>
+      </div>
+      <div class="mo rv" style="--pc:var(--coreminus)">
+        <span class="mo-time">PRE-TRAINING</span>
+        <div class="mo-name"><span class="p2chip" role="img" aria-label="P2"><svg aria-hidden="true" focusable="false"><use href="#p2m"/></svg></span>Core&minus;</div>
+        <p class="mo-when">The same training stack, stimulant-free. Pick one Core for the day.</p>
+        <div class="mo-art"><img src="assets/img/bag-core-minus.webp" alt="P2 Core&minus; bag"></div>
+      </div>
+      <div class="mo rv" style="--pc:var(--fuel)">
+        <span class="mo-time">DURING</span>
+        <div class="mo-name"><span class="p2chip" role="img" aria-label="P2"><svg aria-hidden="true" focusable="false"><use href="#p2m"/></svg></span>Fuel</div>
+        <p class="mo-when">Carbs and electrolytes to carry long sessions.</p>
+        <div class="mo-art"><img src="assets/img/bag-fuel.webp" alt="P2 Fuel bag"></div>
+      </div>
+      <div class="mo rv" style="--pc:var(--repair)">
+        <span class="mo-time">2200 · BED</span>
+        <div class="mo-name"><span class="p2chip" role="img" aria-label="P2"><svg aria-hidden="true" focusable="false"><use href="#p2m"/></svg></span>Repair</div>
+        <p class="mo-when">Recovery and sleep. Stimulant-free, always.</p>
+        <div class="mo-art"><div class="mo-sachet"><svg aria-hidden="true"><use href="#p2m"/></svg><span>Repair<br>bag art in production</span></div></div>
+      </div>
+    </div>
+    <p class="day-note rv">A FULL DAY ON THE SYSTEM = ZERO-SIX + <b>ONE</b> CORE + FUEL + REPAIR</p>
+
+    <!-- The overlap ledger -->
+    <div class="ledger" id="ledger">
+      <div class="lrow rv">
+        <div class="l-ing">Creatine monohydrate
+          <small>Split in two, so each dose absorbs easily. Muscles stay saturated.*</small>
+        </div>
+        <div class="l-bar" aria-label="Creatine: 5 grams from Zero-Six, 5 grams from Core">
+          <div class="l-seg" style="--sc:var(--zerosix);--tw:50%"><i>AM · 5 g</i></div>
+          <div class="l-seg" style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus));--tw:50%"><i>PRE · 5 g</i></div>
+        </div>
+        <div class="l-tot"><b>10 g</b><span>per day</span></div>
+      </div>
+      <div class="lrow rv">
+        <div class="l-ing">L-citrulline
+          <small>A steady base for blood flow all day. The full pump dose when you train.*</small>
+        </div>
+        <div class="l-bar" aria-label="L-citrulline: 4 grams from Zero-Six, 8 grams from Core">
+          <div class="l-seg" style="--sc:var(--zerosix);--tw:33.3%"><i>AM · 4 g</i></div>
+          <div class="l-seg" style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus));--tw:66.7%"><i>PRE · 8 g</i></div>
+        </div>
+        <div class="l-tot"><b>12 g</b><span>per day</span></div>
+      </div>
+      <div class="lrow rv">
+        <div class="l-ing">Betaine anhydrous
+          <small>Morning and pre-training. Supports power output and hydration.*</small>
+        </div>
+        <div class="l-bar" aria-label="Betaine: 2.5 grams from Zero-Six, 2.5 grams from Core">
+          <div class="l-seg" style="--sc:var(--zerosix);--tw:50%"><i>AM · 2.5 g</i></div>
+          <div class="l-seg" style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus));--tw:50%"><i>PRE · 2.5 g</i></div>
+        </div>
+        <div class="l-tot"><b>5 g</b><span>per day</span></div>
+      </div>
+      <div class="lrow rv">
+        <div class="l-ing">Taurine
+          <small>Morning, pre and during. Hydration support around the whole session.*</small>
+        </div>
+        <div class="l-bar" aria-label="Taurine: 2 grams each from Zero-Six, Core and Fuel">
+          <div class="l-seg" style="--sc:var(--zerosix);--tw:33.3%"><i>AM · 2 g</i></div>
+          <div class="l-seg" style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus));--tw:33.3%"><i>PRE · 2 g</i></div>
+          <div class="l-seg" style="--sc:var(--fuel);--tw:33.3%"><i>MID · 2 g</i></div>
+        </div>
+        <div class="l-tot"><b>6 g</b><span>per day</span></div>
+      </div>
+      <div class="lrow rv">
+        <div class="l-ing">Sodium
+          <small>Replaced as you lose it, not in one hit. The mineral lost most through sweat.</small>
+        </div>
+        <div class="l-bar" aria-label="Sodium: 600 milligrams from Zero-Six, 750 from Core, 600 from Fuel">
+          <div class="l-seg" style="--sc:var(--zerosix);--tw:30.8%"><i>600 mg</i></div>
+          <div class="l-seg" style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus));--tw:38.4%"><i>750 mg</i></div>
+          <div class="l-seg" style="--sc:var(--fuel);--tw:30.8%"><i>600 mg</i></div>
+        </div>
+        <div class="l-tot"><b>1,950 mg</b><span>per day</span></div>
+      </div>
+      <div class="l-key rv">
+        <span><i style="--sc:var(--zerosix)"></i>Zero-Six</span>
+        <span><i style="--sc:linear-gradient(90deg,var(--coreplus),var(--coreminus))"></i>Core+ or Core&minus;</span>
+        <span><i style="--sc:var(--fuel)"></i>Fuel</span>
+        <span><i style="--sc:var(--repair)"></i>Repair</span>
+      </div>
+    </div>
+
+    <!-- No accidental double-ups -->
+    <div class="guard">
+      <div class="g rv"><b>Caffeine, once.</b><p>200 mg in Core+, and nowhere else. Zero-Six, Core&minus;, Fuel and Repair are <strong>stimulant-free</strong>. Train late, sleep fine.</p></div>
+      <div class="g rv"><b>One core a day.</b><p>Core+ and Core&minus; are alternatives, not a pair. <strong>Choose one</strong> for the day. The totals above already assume that.</p></div>
+      <div class="g rv"><b>Nights stay quiet.</b><p>Repair adds recovery and sleep support only. Melatonin at a deliberately low <strong>0.3 mg</strong>. Nothing that keeps you up.</p></div>
+      <div class="g rv"><b>Every dose printed.</b><p>No proprietary blends anywhere in the system. You can check every number on <strong>every label</strong>, any time.</p></div>
+    </div>
+
+    <div class="closer rv">
+      <a class="btn btn-gold" href="index.html#loadout">Build your loadout</a>
+      <a class="btn btn-ghost" href="index.html#label">Read the labels</a>
+    </div>
+
+    <div class="fda rv">
+      <b>*</b> These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Totals shown reflect a full day on the system: Zero-Six, one Core formula, Fuel and Repair. Zero-Six and Repair are working formulas, launching Q3 2027.
+    </div>
+
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.18});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  var lo = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); lo.unobserve(e.target); }
+    });
+  },{threshold:.25});
+  var lg = document.getElementById('ledger');
+  if(lg){ lo.observe(lg); }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    if(lg){ lg.classList.add('on'); }
+  }
+})();
+</script>
+</body>
+</html>

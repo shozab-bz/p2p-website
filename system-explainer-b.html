@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B · The 24-Hour Dial — Prime2Performance</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Saira+Stencil+One&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/sx.css">
+<style>
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:30px}
+.dial{position:relative;max-width:460px;margin:0 auto;width:100%}
+.dial svg{width:100%;height:auto;display:block}
+.ring{fill:none;stroke-width:26;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.3s cubic-bezier(.22,.9,.26,1)}
+.d-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.d-center b{font-family:var(--anton);font-weight:400;font-size:clamp(78px,10vw,116px);line-height:.9;color:var(--ink)}
+.d-center span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.d-lab{position:absolute;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px}
+.d-lab b{font-family:var(--anton);font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--ink)}
+.d-lab span{color:var(--lc)}
+.d-l1{top:-6px;left:50%;transform:translateX(-50%)}
+.d-l2{top:50%;right:-14px;transform:translate(50%,-50%)}
+.d-l3{bottom:-6px;left:50%;transform:translateX(-50%)}
+.d-l4{top:50%;left:-14px;transform:translate(-50%,-50%)}
+/* right column */
+.facts{display:flex;flex-direction:column;gap:14px}
+.f{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;background:rgba(22,48,122,.5);border:1px solid var(--line-2);border-radius:14px;padding:14px 20px}
+.f b{font-family:var(--anton);font-weight:400;font-size:clamp(28px,3vw,38px);color:var(--gold);line-height:1;text-align:right}
+.f em{font-style:normal;font-weight:700;font-size:16px;display:block}
+.f span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
+.kick{margin-top:22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);line-height:2}
+.kick b{color:var(--gold);font-weight:500}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.dial{max-width:380px}.d-lab{font-size:11px}.d-l2{right:6px}.d-l4{left:6px}}
+</style>
+</head>
+<body>
+<canvas id="topo" aria-hidden="true"></canvas>
+
+<div class="ribbon">
+  <img src="assets/img/logo-white.png" alt="Prime2Performance">
+  <span class="tag"><b>Option B · The 24-Hour Dial</b> · Proposed homepage section</span>
+  <a class="back" href="system-options.html">← All options</a>
+</div>
+
+<main>
+<section class="section-pad rule-top veil" data-stage="#F2C230" data-amp=".8" data-lift="0">
+  <div class="wrap">
+    <span class="eyebrow rv">The System, Explained</span>
+    <h2 class="rv">One Goal. All 24 Hours.</h2>
+    <p class="sub rv">Four moments, one system. Doses repeat on purpose and build through the day.</p>
+
+    <div class="grid">
+      <div class="dial rv" id="dial" aria-label="A 24 hour dial showing the four moments of the system">
+        <svg viewBox="0 0 420 420">
+          <circle cx="210" cy="210" r="172" fill="none" stroke="rgba(66,102,188,.25)" stroke-width="26"/>
+          <circle class="ring" cx="210" cy="210" r="172" stroke="#8FA6EC" stroke-dasharray="238 1080" stroke-dashoffset="238" data-o="-16"/>
+          <circle class="ring" cx="210" cy="210" r="172" stroke="#E0685A" stroke-dasharray="238 1080" stroke-dashoffset="238" data-o="-286"/>
+          <circle class="ring" cx="210" cy="210" r="172" stroke="#E8A458" stroke-dasharray="238 1080" stroke-dashoffset="238" data-o="-556"/>
+          <circle class="ring" cx="210" cy="210" r="172" stroke="#B79BEA" stroke-dasharray="238 1080" stroke-dashoffset="238" data-o="-826"/>
+        </svg>
+        <div class="d-center"><b>24</b><span>One System</span></div>
+        <div class="d-lab d-l1" style="--lc:var(--zerosix)"><b>Zero-Six</b><span>0600 · Wake</span></div>
+        <div class="d-lab d-l2" style="--lc:var(--coreplus)"><b>Core+ / Core&minus;</b><span>Pre · pick one</span></div>
+        <div class="d-lab d-l3" style="--lc:var(--fuel)"><b>Fuel</b><span>During training</span></div>
+        <div class="d-lab d-l4" style="--lc:var(--repair)"><b>Repair</b><span>2200 · Bed</span></div>
+      </div>
+
+      <div class="facts">
+        <div class="f rv"><b data-n="10" data-u=" g">0 g</b><div><em>Creatine per day</em><span>5 g wake + 5 g pre-training</span></div></div>
+        <div class="f rv"><b data-n="12" data-u=" g">0 g</b><div><em>L-citrulline per day</em><span>4 g wake + 8 g pre-training</span></div></div>
+        <div class="f rv"><b data-n="5" data-u=" g">0 g</b><div><em>Betaine per day</em><span>2.5 g wake + 2.5 g pre-training</span></div></div>
+        <div class="f rv"><b data-n="6" data-u=" g">0 g</b><div><em>Taurine per day</em><span>2 g wake + pre + during</span></div></div>
+        <p class="kick rv">Split for timing. Built to full daily amounts.<br>Caffeine appears <b>once</b>. Nights stay stimulant-free.</p>
+      </div>
+    </div>
+
+    <div class="ctas rv">
+      <a class="btn btn-gold" href="index.html#loadout">Build your loadout</a>
+      <a class="btn btn-ghost" href="index.html#label">Read the labels</a>
+    </div>
+
+    <div class="fda rv">* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Totals reflect a full day on the system: Zero-Six, one Core, Fuel and Repair.</div>
+  </div>
+</section>
+</main>
+<script src="assets/js/sx-topo.js"></script>
+<script>
+(function(){
+  var dial = document.getElementById('dial');
+  function arm(){
+    document.querySelectorAll('.ring').forEach(function(r){ r.style.strokeDashoffset = r.dataset.o; });
+    var t0 = performance.now(), dur = reduced ? 0 : 1100;
+    document.querySelectorAll('.f b[data-n]').forEach(function(el){
+      var n = parseFloat(el.dataset.n), u = el.dataset.u;
+      if (!dur){ el.textContent = n + u; return; }
+      (function tick(now){
+        var p = Math.min((now - t0)/dur, 1);
+        el.textContent = Math.round(n * (1-Math.pow(1-p,3))) + u;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ arm(); io.disconnect(); } });
+  },{threshold:.3});
+  if (dial) io.observe(dial);
+  if (reduced) arm();
+})();
+</script>
+</body>
+</html>

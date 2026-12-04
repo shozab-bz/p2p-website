@@ -1,0 +1,63 @@
+/* Shared base for system-explainer variants — tokens and conventions from site v2 */
+:root{
+  --navy-0:#0D2057; --navy-1:#16307A; --navy-2:#1A3786; --navy-3:#1E3E92;
+  --line-1:#2A4694; --line-2:#3252A4; --line-3:#4366BC;
+  --gold:#F2C230; --gold-h:#FFD95A;
+  --ink:#EDE9E1; --ink-2:#D2CDC2;
+  --paper:#E9E6DD; --paper-card:#F4F2EC;
+  --zerosix:#8FA6EC; --coreplus:#E0685A; --coreminus:#6FBF73; --fuel:#E8A458; --repair:#B79BEA;
+  --anton:'Anton',sans-serif; --stencil:'Saira Stencil One',sans-serif;
+  --body:'Public Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+  --pad:clamp(20px,5vw,72px); --max:1280px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);font-size:19px;line-height:1.65;color:var(--ink);background:var(--navy-0);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+section{position:relative;overflow-x:clip}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);position:relative;z-index:1}
+
+/* live topo stage */
+#topo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer,.ribbon{position:relative;z-index:1}
+html.no-gl body{background:var(--navy-0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%23F2C230' stroke-width='1' opacity='.12'%3E%3Cpath d='M60 480c-40-60-50-150 10-200s170-30 210 30 20 160-50 190-130 40-170-20z'/%3E%3Cpath d='M80 462c-30-50-38-124 12-166s142-26 174 24 16 134-42 158-112 34-144-16z'/%3E%3Cpath d='M102 444c-22-38-28-98 12-132s112-20 136 18 12 108-34 126-90 28-114-12z'/%3E%3Cpath d='M430 100c50-30 110-20 120 30s-30 110-90 110-90-40-80-80 20-45 50-60z'/%3E%3Cpath d='M444 122c38-22 82-14 90 24s-24 82-68 82-68-30-60-60 16-34 38-46z'/%3E%3Cpath d='M-40 120c60-40 160-30 190 30s-10 140-90 150S-60 250-60 190s-20-40 20-70z'/%3E%3Cpath d='M300 520c30-50 100-60 140-20s30 120-30 140-130-10-140-60 10-30 30-60z'/%3E%3C/g%3E%3C/svg%3E")}
+.veil::before{content:"";position:absolute;inset:0;background:rgba(13,32,87,.38);pointer-events:none}
+.veil>*{position:relative}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,.anton{font-family:var(--anton);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.04}
+h2{font-size:clamp(36px,5vw,64px);margin:14px 0 20px}
+.sub{color:var(--ink-2);max-width:56ch}
+.section-pad{padding:clamp(72px,9vw,120px) 0}
+.rule-top::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line-3) 18%,var(--line-3) 82%,transparent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(170deg,var(--gold-h),var(--gold) 55%);color:var(--navy-0);border-color:var(--gold);box-shadow:0 10px 28px -12px rgba(242,194,48,.55)}
+.btn-gold:hover{background:var(--gold-h);border-color:var(--gold-h);transform:translateY(-1px)}
+.btn-ghost{background:rgba(22,48,122,.4);color:var(--ink);border-color:var(--line-3)}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-1px)}
+
+/* P2 mark chip */
+.p2chip{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:.72em;margin-right:.3em;vertical-align:-.02em}
+.p2chip svg{width:100%;height:100%;fill:currentColor}
+
+/* review ribbon (preview only) */
+.ribbon{background:rgba(22,48,122,.75);border-bottom:1px solid var(--line-2);padding:10px var(--pad);display:flex;gap:14px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(4px)}
+.ribbon img{height:30px;width:auto}
+.ribbon .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.ribbon .tag b{color:var(--gold);font-weight:500}
+.ribbon .back{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.ribbon .back:hover{color:var(--gold-h)}
+
+/* FDA note */
+.fda{margin-top:48px;border:1px solid var(--line-2);border-radius:12px;padding:14px 18px;font-size:12.5px;color:var(--ink-2);line-height:1.6;max-width:760px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Option A · The Equation — Prime2Performance</title>
+<title>The System, Explained · Final — Prime2Performance</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,94 +11,190 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/sx.css">
 <style>
-/* equation */
-.eq{display:flex;align-items:stretch;gap:0;margin:48px 0 10px;flex-wrap:wrap}
-.eq-item{flex:1 1 150px;min-width:140px;background:rgba(22,48,122,.5);border:1px solid var(--line-2);border-radius:18px;padding:16px 12px 14px;text-align:center;position:relative;transition:transform .2s ease,border-color .2s ease}
+/* results line */
+.results{font-family:var(--anton);text-transform:uppercase;font-size:clamp(20px,2.3vw,30px);line-height:1.25;color:var(--ink);max-width:30ch;margin-top:4px}
+.results b{color:var(--gold);font-weight:400}
+
+/* equation cards */
+.eq{display:flex;align-items:stretch;gap:14px;margin:44px 0 0;flex-wrap:wrap}
+.eq-item{flex:1 1 180px;min-width:170px;background:rgba(22,48,122,.5);border:1px solid var(--line-2);border-radius:18px;padding:18px 14px 16px;text-align:center;position:relative;transition:transform .2s ease,border-color .2s ease}
 .eq-item:hover{transform:translateY(-4px);border-color:var(--pc)}
 .eq-item::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;background:var(--pc)}
-.eq-art{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-bottom:12px}
-.eq-art img{max-height:120px;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
-.eq-art .duo{max-height:104px}
-.eq-sachet{width:64px;height:96px;border-radius:9px;background:linear-gradient(165deg,var(--pc),var(--navy-0) 170%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 10px 16px rgba(0,0,0,.35)}
-.eq-sachet svg{width:30px;height:16px;fill:var(--navy-0);opacity:.85}
-.eq-sachet span{font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:var(--navy-0);opacity:.75;text-transform:uppercase;text-align:center;line-height:1.3}
+.eq-art{height:124px;display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-bottom:14px}
+.eq-art img{max-height:124px;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.eq-art .duo{max-height:106px}
+.eq-art svg.mockbag{height:120px;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
 .eq-name{font-family:var(--anton);text-transform:uppercase;font-size:19px}
-.eq-when{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);display:block;margin-top:3px}
-.eq-op{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;font-family:var(--anton);font-size:30px;color:var(--gold)}
-.eq-sum{flex:1.15 1 170px;min-width:160px;background:linear-gradient(170deg,var(--gold-h),var(--gold) 60%);border-radius:18px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy-0);box-shadow:0 18px 40px -14px rgba(242,194,48,.5)}
-.eq-sum b{font-family:var(--anton);font-weight:400;font-size:clamp(44px,5vw,62px);line-height:.95}
-.eq-sum span{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-top:6px}
-.eq-pick{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase;display:block;margin-top:6px}
-.eq-pick b{color:var(--gold);font-weight:500}
+.eq-verb{font-family:var(--anton);text-transform:uppercase;font-size:16px;color:var(--gold);display:block;margin-top:4px;letter-spacing:.03em}
+.eq-verb2{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.eq-verb2 b{color:var(--gold);font-weight:500}
+.eq-caf{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:block;margin-top:6px}
+.eq-when{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);display:block;margin-top:8px}
 
-/* totals strip */
-.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
-.t{background:rgba(22,48,122,.5);border:1px solid var(--line-2);border-radius:16px;padding:18px;text-align:center}
-.t b{font-family:var(--anton);font-weight:400;font-size:clamp(30px,3.4vw,44px);color:var(--gold);display:block;line-height:1}
-.t em{font-style:normal;display:block;font-weight:700;font-size:15px;margin-top:6px}
-.t span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:5px}
-.trust{margin-top:34px;display:flex;gap:10px 26px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.trust span::before{content:"✓";color:var(--gold);margin-right:8px}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
-@media(max-width:1230px){.eq{gap:12px}.eq-op{display:none}.eq-sum{flex-basis:100%;min-height:120px;flex-direction:row;gap:14px}.eq-sum b{font-size:clamp(40px,5vw,54px)}}
-@media(max-width:900px){.tot{grid-template-columns:repeat(2,1fr)}}
+/* gold bar */
+.sysbar{margin-top:16px;background:linear-gradient(170deg,var(--gold-h),var(--gold) 60%);border-radius:18px;padding:22px 18px;text-align:center;color:var(--navy-0);box-shadow:0 18px 40px -14px rgba(242,194,48,.5)}
+.sysbar b{font-family:var(--anton);font-weight:400;font-size:clamp(26px,3.6vw,46px);letter-spacing:.02em}
+.moments{text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:18px}
+.moments b{color:var(--gold);font-weight:500}
+
+/* how to start */
+.howto{margin-top:56px}
+.howto .hh{font-family:var(--anton);text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);margin-bottom:16px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.way{background:rgba(22,48,122,.5);border:1px solid var(--line-2);border-radius:16px;padding:20px;transition:border-color .2s ease}
+.way:hover{border-color:var(--gold)}
+.way .wl{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.way p{font-size:16px;line-height:1.55;margin-top:8px}
+.way p a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(242,194,48,.4)}
+.way p a:hover{color:var(--gold-h)}
+.way p span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:4px}
+
+/* system facts (from option C) */
+.factsec{margin-top:56px}
+.factsec .fi{color:var(--ink-2);max-width:52ch;margin-bottom:18px}
+.labwrap{max-width:860px}
+.label{background:var(--paper-card);color:#101828;border-radius:14px;padding:26px 26px 20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.label h3{font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.6vw,32px);letter-spacing:.01em;border-bottom:8px solid #101828;padding-bottom:8px}
+.label .sublabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#4b5565;padding:7px 0;border-bottom:1.5px solid #101828;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.label table{width:100%;border-collapse:collapse;font-size:13.5px}
+.label th{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 4px 6px;text-align:right;border-bottom:3px solid #101828;color:#36404e}
+.label th:first-child{text-align:left}
+.label th i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--cc);vertical-align:-1px}
+.label td{padding:8px 4px;border-bottom:1px solid #cfcabc;text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.label td:first-child{text-align:left;font-family:var(--body);font-weight:700;font-size:14px;white-space:normal}
+.label td.day{font-weight:500;background:#101828;color:var(--gold);font-size:13px}
+.label tr:last-child td{border-bottom:3px solid #101828}
+.label .foot{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#4b5565;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.label .foot b{color:#101828;font-weight:500}
+.dash{color:#9aa3b2}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+
+@media(max-width:900px){
+  .ways{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .eq{gap:12px}
+  .eq-item{flex:1 1 44%;min-width:150px}
+}
+@media(max-width:480px){
+  .eq-item{flex:1 1 100%}
+  .label{padding:18px 14px 14px}
+  .label td{font-size:11.5px;padding:7px 3px}
+  .label td:first-child{font-size:13px}
+}
 </style>
 </head>
 <body>
-<svg style="display:none" aria-hidden="true"><symbol id="p2m" viewBox="21.9 21.1 165.7 83.9"><path d="M44.25,76.83h36.12c12.85,0,17.83-.78,22.16-3.44,6.09-3.77,8.64-11.08,8.64-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77H21.87c0,10.37,8.41,18.78,18.78,18.78h40.31c4.92,0,9.12,3.83,9.29,8.75.19,5.17-3.95,9.42-9.07,9.42h-40.53c-10.37,0-18.78,8.4-18.78,18.78v28.08h22.38v-28.08Z"/><path d="M168.48,86.13h-47.91v-9.3h36.11c12.86,0,17.84-.78,22.16-3.44,6.1-3.77,8.65-11.08,8.65-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77h-48.66c3.35,2.28,5.78,5.31,7.4,9.19,1.11,2.66,1.85,5.8,2.28,9.59h41.78c5.02,0,9.09,4.06,9.09,9.08,0,5.02-4.07,9.09-9.09,9.09h-41.88c-.38,3.15-.97,5.86-1.8,8.24-1.75,5.08-4.59,8.78-8.69,11.32-2.13,1.31-4.35,2.22-6.93,2.84v24.46s19,0,19,0h70.07C187.26,94.54,178.86,86.13,168.48,86.13"/></symbol></svg>
+<svg style="display:none" aria-hidden="true"><symbol id="p2m" viewBox="21.9 21.1 165.7 83.9"><path d="M44.25,76.83h36.12c12.85,0,17.83-.78,22.16-3.44,6.09-3.77,8.64-11.08,8.64-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77H21.87c0,10.37,8.41,18.78,18.78,18.78h40.31c4.92,0,9.12,3.83,9.29,8.75.19,5.17-3.95,9.42-9.07,9.42h-40.53c-10.37,0-18.78,8.4-18.78,18.78v28.08h22.38v-28.08Z"/><path d="M168.48,86.13h-47.91v-9.3h36.11c12.86,0,17.84-.78,22.16-3.44,6.1-3.77,8.65-11.08,8.65-25.15,0-13.96-2.77-20.72-10.2-24.37-4.65-2.33-8.31-2.77-22.6-2.77h-48.66c3.35,2.28,5.78,5.31,7.4,9.19,1.11,2.66,1.85,5.8,2.28,9.59h41.78c5.02,0,9.09,4.06,9.09,9.08,0,5.02-4.07,9.09-9.09,9.09h-41.88c-.38,3.15-.97,5.86-1.8,8.24-1.75,5.08-4.59,8.78-8.69,11.32-2.13,1.31-4.35,2.22-6.93,2.84v24.46s19,0,19,0h70.07C187.26,94.54,178.86,86.13,168.48,86.13"/></symbol>
+<symbol id="mockbag" viewBox="0 0 120 168">
+  <path d="M14 10 Q14 4 20 4 L100 4 Q106 4 106 10 L110 140 Q111 156 96 160 L24 160 Q9 156 10 140 Z" fill="#142C6E"/>
+  <path d="M14 10 Q14 4 20 4 L100 4 Q106 4 106 10 L106.6 22 L13.4 22 Z" fill="rgba(0,0,0,.28)"/>
+  <rect x="13" y="24" width="94" height="3" fill="#F2C230" opacity=".9"/>
+  <path d="M12.6 8 L26 8 L30 162 L22 160 Q9 156 10 140 Z" fill="rgba(255,255,255,.06)"/>
+</symbol></svg>
 <canvas id="topo" aria-hidden="true"></canvas>
 
 <div class="ribbon">
   <img src="assets/img/logo-white.png" alt="Prime2Performance">
-  <span class="tag"><b>Option A · The Equation</b> · Proposed homepage section</span>
-  <a class="back" href="system-options.html">← All options</a>
+  <span class="tag"><b>Final design</b> · The System, Explained · updated per feedback Dec 7</span>
 </div>
 
 <main>
 <section class="section-pad rule-top veil" data-stage="#F2C230" data-amp=".8" data-lift="0">
   <div class="wrap">
     <span class="eyebrow rv">The System, Explained</span>
-    <h2 class="rv">It Adds Up. On Purpose.</h2>
-    <p class="sub rv">Each formula works alone. Together, doses are split across the day and build to full daily amounts.</p>
+    <h2 class="rv" style="margin-bottom:12px">It Adds Up. On Purpose.</h2>
 
-    <div class="eq rv">
-      <div class="eq-item" style="--pc:var(--zerosix)">
-        <div class="eq-art"><div class="eq-sachet"><svg aria-hidden="true"><use href="#p2m"/></svg><span>Zero-Six</span></div></div>
-        <div class="eq-name">Zero-Six</div><span class="eq-when">0600 · Wake</span>
+    <!-- 1. Results line -->
+    <p class="results rv">Built for the man who plans to get better with age. <b>Train harder, recover faster, sleep deeper.</b></p>
+
+    <!-- 2. Four cards with the verbs -->
+    <div class="eq">
+      <div class="eq-item rv" style="--pc:var(--zerosix)">
+        <div class="eq-art"><svg class="mockbag" viewBox="0 0 120 168" aria-label="P2 Zero-Six bag, render in production"><use href="#mockbag"/><g fill="#F2C230" transform="translate(38,40) scale(0.27)"><use href="#p2m"/></g><rect x="18" y="96" width="84" height="26" rx="4" fill="#8FA6EC"/><text x="60" y="113" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#0D2057" letter-spacing=".5">ZERO-SIX</text><text x="60" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#8FA6EC" letter-spacing="1.5">AM DAILY FORMULA</text></svg></div>
+        <div class="eq-name">Zero-Six</div>
+        <span class="eq-verb">Get up</span>
+        <span class="eq-when">0600 · Wake</span>
       </div>
-      <div class="eq-op" aria-hidden="true">+</div>
-      <div class="eq-item" style="--pc:var(--coreplus)">
+      <div class="eq-item rv" style="--pc:var(--coreplus)">
         <div class="eq-art"><img class="duo" src="assets/img/bag-core-plus.webp" alt="P2 Core+ bag"><img class="duo" src="assets/img/bag-core-minus.webp" alt="P2 Core&minus; bag"></div>
-        <div class="eq-name">Core+ or Core&minus;</div><span class="eq-when" style="--pc:var(--coreminus)">Pre-training</span>
-        <span class="eq-pick">Pick <b>one</b> for the day</span>
+        <div class="eq-name">Core+ or Core&minus;</div>
+        <span class="eq-verb2"><span>Core+ · <b>Go hard</b></span><span>Core&minus; · <b>Get going</b></span></span>
+        <span class="eq-caf">With or without caffeine</span>
+        <span class="eq-when" style="--pc:var(--coreminus)">Pre-training · pick one</span>
       </div>
-      <div class="eq-op" aria-hidden="true">+</div>
-      <div class="eq-item" style="--pc:var(--fuel)">
+      <div class="eq-item rv" style="--pc:var(--fuel)">
         <div class="eq-art"><img src="assets/img/bag-fuel.webp" alt="P2 Fuel bag"></div>
-        <div class="eq-name">Fuel</div><span class="eq-when">During</span>
+        <div class="eq-name">Fuel</div>
+        <span class="eq-verb">Keep going</span>
+        <span class="eq-when">During training</span>
       </div>
-      <div class="eq-op" aria-hidden="true">+</div>
-      <div class="eq-item" style="--pc:var(--repair)">
-        <div class="eq-art"><div class="eq-sachet"><svg aria-hidden="true"><use href="#p2m"/></svg><span>Repair</span></div></div>
-        <div class="eq-name">Repair</div><span class="eq-when">2200 · Bed</span>
+      <div class="eq-item rv" style="--pc:var(--repair)">
+        <div class="eq-art"><svg class="mockbag" viewBox="0 0 120 168" aria-label="P2 Repair bag, render in production"><use href="#mockbag"/><g fill="#F2C230" transform="translate(38,40) scale(0.27)"><use href="#p2m"/></g><rect x="18" y="96" width="84" height="26" rx="4" fill="#B79BEA"/><text x="60" y="113" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#0D2057" letter-spacing=".5">REPAIR</text><text x="60" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#B79BEA" letter-spacing="1.5">PM RECOVERY FORMULA</text></svg></div>
+        <div class="eq-name">Repair</div>
+        <span class="eq-verb">Shut it down</span>
+        <span class="eq-when">2200 · Bed</span>
       </div>
-      <div class="eq-op" aria-hidden="true">=</div>
-      <div class="eq-sum"><b>24</b><span>Hours Covered</span></div>
     </div>
 
-    <div class="tot">
-      <div class="t rv"><b>10 g</b><em>Creatine</em><span>5 g AM + 5 g pre</span></div>
-      <div class="t rv"><b>12 g</b><em>L-citrulline</em><span>4 g AM + 8 g pre</span></div>
-      <div class="t rv"><b>5 g</b><em>Betaine</em><span>2.5 g AM + 2.5 g pre</span></div>
-      <div class="t rv"><b>6 g</b><em>Taurine</em><span>2 g AM + pre + during</span></div>
+    <!-- 3. Gold bar -->
+    <div class="sysbar rv"><b>4 Sachets. 1 System. 24 Hours.</b></div>
+
+    <!-- 4. Moments line -->
+    <p class="moments rv">Morning. Training. Night. <b>One sachet each.</b></p>
+
+    <!-- 5. How to start -->
+    <div class="howto rv">
+      <div class="hh">How to start</div>
+      <div class="ways">
+        <div class="way rv">
+          <span class="wl">Start</span>
+          <p><a href="training-pair.html">The Training Pair</a><span>One Core plus Fuel.</span></p>
+        </div>
+        <div class="way rv">
+          <span class="wl">Full system</span>
+          <p>All four<span>With bundle pricing.</span></p>
+        </div>
+        <div class="way rv">
+          <span class="wl">Rest days</span>
+          <p>Zero-Six and Repair<span>Only.</span></p>
+        </div>
+      </div>
     </div>
 
-    <div class="trust rv">
-      <span>Caffeine once, in Core+ only</span>
-      <span>Nights stimulant-free</span>
-      <span>Every dose printed</span>
+    <!-- 6. System Facts table -->
+    <div class="factsec rv">
+      <p class="fi">Doses split across the day to build full daily amounts.</p>
+      <div class="labwrap">
+        <div class="label" aria-label="Combined daily label for the full system">
+          <h3>System Facts</h3>
+          <div class="sublabel"><span>A full day: Zero-Six + one Core + Fuel + Repair</span><span>Per day</span></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th><i style="--cc:var(--zerosix)"></i>0600</th>
+                <th><i style="--cc:var(--coreplus)"></i>Pre</th>
+                <th><i style="--cc:var(--fuel)"></i>Mid</th>
+                <th><i style="--cc:var(--repair)"></i>2200</th>
+                <th>Day</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Creatine</td><td>5 g</td><td>5 g</td><td class="dash">·</td><td class="dash">·</td><td class="day">10 g</td></tr>
+              <tr><td>L-citrulline</td><td>4 g</td><td>8 g</td><td class="dash">·</td><td class="dash">·</td><td class="day">12 g</td></tr>
+              <tr><td>Betaine</td><td>2.5 g</td><td>2.5 g</td><td class="dash">·</td><td class="dash">·</td><td class="day">5 g</td></tr>
+              <tr><td>Taurine</td><td>2 g</td><td>2 g</td><td>2 g</td><td class="dash">·</td><td class="day">6 g</td></tr>
+              <tr><td>Collagen</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>10 g</td><td class="day">10 g</td></tr>
+              <tr><td>Caffeine <span style="font-weight:400;font-size:12px;color:#4b5565">(Core+ only)</span></td><td class="dash">·</td><td>200 mg</td><td class="dash">·</td><td class="dash">·</td><td class="day">once</td></tr>
+            </tbody>
+          </table>
+          <div class="foot"><span><b>Every dose printed.</b> Check any label, any time.</span><span>prime2performance.com</span></div>
+        </div>
+      </div>
     </div>
 
+    <!-- 7. Buttons -->
     <div class="ctas rv">
       <a class="btn btn-gold" href="index.html#loadout">Build your loadout</a>
       <a class="btn btn-ghost" href="index.html#label">Read the labels</a>
